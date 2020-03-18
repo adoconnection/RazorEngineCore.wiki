@@ -1,7 +1,8 @@
-If you need to inject assemblies in your template mosly likely you are overengeneering or doing it wrong
+If you need to inject assemblies in your template most likely you are overengineering or doing it wrong
 
 # Intended use of external code
-Maintainer belives templates should stay nice and clean without dependencies, all extras should be provided and handled my TemplateBase
+Maintainer believes templates should stay nice and clean without dependencies, all extras should be provided and handled my TemplateBase
+
 
 ## Localizer example
 ```cs
