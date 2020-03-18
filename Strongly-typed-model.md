@@ -1,7 +1,7 @@
 RazorEngineCode use slighly different approach on strongly typed model, instead of allowing to specify model type it forces you to use custom templete base either existing `RazorEngineTemplateBase<T>` or your own that inherits `RazorEngineTemplateBase`
 
 
-
+# RazorEngineTemplateBase<T>
 ```cs
 string content = "Hello @Model.Name";
 
@@ -15,6 +15,36 @@ string result = template.Run(instance =>
         Name = "Hello",
         Items = new[] {3, 1, 2}
     };
+});
+
+Console.WriteLine(result);
+```
+
+# Custom template base
+
+```cs
+public class CustomModel : RazorEngineTemplateBase
+{
+    public int A { get; set; }
+    public string B { get; set; }
+
+    public string Decorator(object value)
+    {
+        return "-=" + value + "=-";
+    }
+}
+```
+
+```cs
+string content = @"Hello @A, @B, @Decorator(123)";
+
+RazorEngine razorEngine = new RazorEngine();
+RazorEngineCompiledTemplate<CustomModel> template = razorEngine.Compile<CustomModel>(content);
+
+string result = template.Run(instance =>
+{
+    instance.A = 10;
+    instance.B = "Alex";
 });
 
 Console.WriteLine(result);
