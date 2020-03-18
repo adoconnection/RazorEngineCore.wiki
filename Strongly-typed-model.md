@@ -1,3 +1,7 @@
+RazorEngineCode use slighly different approach on strongly typed model, instead of allowing to specify model type it forces you to use custom templete base either existing `RazorEngineTemplateBase<T>` or your own that inherits `RazorEngineTemplateBase`
+
+
+
 ```cs
 string content = "Hello @Model.Name";
 
