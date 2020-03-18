@@ -40,6 +40,12 @@ namespace ConsoleApp11
 }
 ```
 
+**Output**
+```
+<h1>Hello</h1>
+This is Outer include, <Hello>, This is Inner include
+```
+
 ## Custom template base
 Lets make custom template base with `Include` function. It will be available as `@Include("footer")` in template.  We will inialize `IncludeCallback` just before running template
 ```cs
