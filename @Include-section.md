@@ -1,4 +1,4 @@
-Maintainer strongly believes implementing `@include` section is unnecessary complexity for RazorEngine.
+Maintainer strongly believes implementing `@include` section is unnecessary complexity for standalone RazorEngine.
 1. Since RazorEngine.Compile accept template as a string, one will need also to accept a `Dictionary (key, template)` to be able to resolve `@Include`
 
 2. In is easily implementable outside of RazorEngine
