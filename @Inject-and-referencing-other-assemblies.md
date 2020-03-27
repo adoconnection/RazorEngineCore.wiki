@@ -4,7 +4,31 @@ If you need to inject assemblies in your template most likely you are overengine
 Maintainer believes templates should stay nice and clean without dependencies, all extras should be provided and handled by TemplateBase
 
 
-## Localizer example
+## Localizer as public property
+```cs
+public class MyTemplateBase : RazorEngineTemplateBase
+{
+    public IStringLocalizer Localizer;
+}
+```
+
+```cs
+string templateText = @"
+
+    <h1>@Localizer[""Header""]</h1>
+
+";
+RazorEngine razorEngine = new RazorEngine();
+RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate = razorEngine.Compile<MyTemplateBase>(templateText);
+
+string result = compiledTemplate.Run(instance =>
+{
+    instance.Localizer = this.localizerInstance; // get instance from whatever source
+});
+```
+
+
+## Localizer as method
 ```cs
 public class MyTemplateBase : RazorEngineTemplateBase
 {
