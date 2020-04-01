@@ -32,4 +32,4 @@ return compiledTemplate.Run(model);
 ```
 
 ## Template
-You need to remove @using and @model directives from template as the RazorEngineCore controls them
+You need to remove `@using` and `@model` directives from template as the RazorEngineCore controls them
