@@ -1,4 +1,4 @@
-RazorEngine and file templates
+# RazorEngine and file templates
 
 ```cs
 if (Engine.Razor.IsTemplateCached(TemplateName, typeof(BaseEmailModel)))
@@ -13,7 +13,7 @@ else
 }
 ```
 
-Replacement code
+# Replacement code
 ```cs
 private static ConcurrentDictionary<string, RazorEngineCompiledTemplate> TemplateCache = new ConcurrentDictionary<string, RazorEngineCompiledTemplate>();
 ```
@@ -24,7 +24,7 @@ int hashCode = TemplateName.GetHashCode();
 RazorEngineCompiledTemplate compiledTemplate = TemplateCache.GetOrAdd(hashCode, i =>
 {
    RazorEngine razorEngine = new RazorEngine();
-   var viewPath = Path.Combine(Statics.EmailTemplatesPath, $"{TemplateName}.cshtml");
+   string viewPath = Path.Combine(Statics.EmailTemplatesPath, TemplateName + ".cshtml");
    return razorEngine.Compile(File.ReadAllText(viewPath));
 });
 
