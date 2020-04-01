@@ -1,4 +1,4 @@
-# RazorEngine and file templates
+## RazorEngine and file templates
 
 ```cs
 if (Engine.Razor.IsTemplateCached(TemplateName, typeof(BaseEmailModel)))
@@ -13,7 +13,7 @@ else
 }
 ```
 
-# Replacement code
+## Replacement code
 ```cs
 private static ConcurrentDictionary<string, RazorEngineCompiledTemplate> TemplateCache = new ConcurrentDictionary<string, RazorEngineCompiledTemplate>();
 ```
