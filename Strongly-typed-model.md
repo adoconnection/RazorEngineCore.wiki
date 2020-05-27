@@ -27,6 +27,7 @@ public class CustomTemplateBase : RazorEngineTemplateBase
 {
     public int A { get; set; }
     public string B { get; set; }
+    public new MyModel Model { get; set; }
 
     public string Decorator(object value)
     {
@@ -36,7 +37,7 @@ public class CustomTemplateBase : RazorEngineTemplateBase
 ```
 
 ```cs
-string content = @"Hello @A, @B, @Decorator(123)";
+string content = @"Hello @A, @B, @Decorator(123) @Model.Membership.Level";
 
 RazorEngine razorEngine = new RazorEngine();
 RazorEngineCompiledTemplate<CustomTemplateBase> template = razorEngine.Compile<CustomTemplateBase>(content);
@@ -45,6 +46,7 @@ string result = template.Run(instance =>
 {
     instance.A = 10;
     instance.B = "Alex";
+    instance.Model = model; 
 });
 
 Console.WriteLine(result);
