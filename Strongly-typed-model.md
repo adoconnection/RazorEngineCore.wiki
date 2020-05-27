@@ -23,7 +23,7 @@ Console.WriteLine(result);
 # Custom template base
 
 ```cs
-public class CustomModel : RazorEngineTemplateBase
+public class CustomTemplateBase : RazorEngineTemplateBase
 {
     public int A { get; set; }
     public string B { get; set; }
@@ -39,7 +39,7 @@ public class CustomModel : RazorEngineTemplateBase
 string content = @"Hello @A, @B, @Decorator(123)";
 
 RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate<CustomModel> template = razorEngine.Compile<CustomModel>(content);
+RazorEngineCompiledTemplate<CustomTemplateBase> template = razorEngine.Compile<CustomTemplateBase>(content);
 
 string result = template.Run(instance =>
 {
