@@ -39,7 +39,7 @@ namespace ConsoleApp11
 
             RazorEngine razorEngine = new RazorEngine();
 
-            MyCompiledTemplate compiledTemplate = razorEngine.Compile(template, includes);
+            MyCompiledTemplate compiledTemplate = razorEngine.Compile(template, parts);
 
             string result = compiledTemplate.Run(new {Title = "Hello"});
 
