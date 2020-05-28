@@ -6,8 +6,8 @@ Maintainer strongly believes implementing `@include` and `@Layout` is unnecessar
 # Extension
 
 ## Usage
-At the end we would like to have code like this:
-Supply `primary template` and `sections`, and `model` and see the result as a string
+We would like to have code like this:
+Supply `primary template`, `parts`, and `model` and see the result as a string
 
 ```cs
 namespace ConsoleApp11
