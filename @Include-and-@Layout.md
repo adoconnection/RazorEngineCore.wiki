@@ -73,6 +73,7 @@ public class MyTemplateBase : RazorEngineTemplateBase
     {
         return this.IncludeCallback(key, model);
     }
+
     public string RenderBody()
     {
         return this.RenderBodyCallback();
