@@ -1,4 +1,4 @@
-By default, this implementation of Razor will not encode values to be HTML safe, you need to escape values by yourself
+By default, RazorEngine will not encode values to be HTML safe, you need to escape values by yourself
 
 ```cs
 RazorEngine razorEngine = new RazorEngine();
