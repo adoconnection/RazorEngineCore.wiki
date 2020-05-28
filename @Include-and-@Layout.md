@@ -82,7 +82,6 @@ public class MyTemplateBase : RazorEngineTemplateBase
 ```
 
 ## RazorEngine extension
-This wrapper will accept template and includes as a strings or `CompiledTemplate`'s
 
 ```cs
 public static class RazorEngineCoreExtensions
