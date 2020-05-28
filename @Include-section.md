@@ -3,8 +3,7 @@ Maintainer strongly believes implementing `@include` section is unnecessary comp
 
 2. It is easily implementable outside of RazorEngine
 
-# Quick start
-
+# Extension
 
 ## Usage
 At the end we would like to have code like this:
@@ -23,15 +22,17 @@ namespace ConsoleApp11
                 @Include(""outer"", Model)
             ";
 
-            IDictionary<string, string> includesDictionary = new Dictionary<string, string>()
+            IDictionary<string, string> includes = new Dictionary<string, string>()
             {
-                { "outer", "This is Outer include, <@Model.Title>, @Include(\"inner\")"  },
-                { "inner", "This is Inner include"  }
+                    { "outer", "This is Outer include, <@Model.Title>, @Include(\"inner\")"  },
+                    { "inner", "This is Inner include"  }
             };
 
-            MyRazorEngine myRazorEngine = new MyRazorEngine();
+            RazorEngine razorEngine = new RazorEngine();
 
-            string result = myRazorEngine.Render(template, includesDictionary, new { Title = "Hello"});
+            MyCompiledTemplate compiledTemplate = razorEngine.Compile(template, includes);
+
+            string result = compiledTemplate.Run(new {Title = "Hello"});
 
             Console.WriteLine(result);
             Console.ReadKey();
@@ -60,29 +61,43 @@ public class MyTemplateBase : RazorEngineTemplateBase
 }
 ```
 
-## RazorEngine wrapper
+## RazorEngine extension
 This wrapper will accept template and includes as a strings or `CompiledTemplate`'s
 
 ```cs
-public class MyRazorEngine
+public static class RazorEngineCoreExtensions
 {
-    // slow
-    public string Render(string template, IDictionary<string, string> includes, object model)
+    public static MyCompiledTemplate Compile(this RazorEngine razorEngine, string template, IDictionary<string, string> includes)
     {
-        RazorEngine razorEngine = new RazorEngine();
+        return new MyCompiledTemplate(
+                razorEngine.Compile<MyTemplateBase>(template),
+                includes.ToDictionary(
+                        k => k.Key,
+                        v => razorEngine.Compile<MyTemplateBase>(v.Value)));
+    }
+}
+```
 
-        RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate = razorEngine.Compile<MyTemplateBase>(template);
-        Dictionary<string, RazorEngineCompiledTemplate<MyTemplateBase>> compiledIncludes = includes.ToDictionary(
-            k => k.Key,
-            v => razorEngine.Compile<MyTemplateBase>(v.Value));
+```cs
+public class MyCompiledTemplate
+{
+    private readonly RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate;
+    private readonly Dictionary<string, RazorEngineCompiledTemplate<MyTemplateBase>> compiledIncludes;
 
-        return this.Render(compiledTemplate, compiledIncludes, model);
+    public MyCompiledTemplate(RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate, Dictionary<string, RazorEngineCompiledTemplate<MyTemplateBase>> compiledIncludes)
+    {
+        this.compiledTemplate = compiledTemplate;
+        this.compiledIncludes = compiledIncludes;
     }
 
-    // fast
-    public string Render(RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate, IDictionary<string, RazorEngineCompiledTemplate<MyTemplateBase>> compiledIncludes, object model)
+    public string Run(object model)
     {
-        return compiledTemplate.Run(instance =>
+        return this.Run(this.compiledTemplate, model);
+    }
+
+    public string Run(RazorEngineCompiledTemplate<MyTemplateBase> template, object model)
+    {
+        return template.Run(instance =>
         {
             if (!(model is AnonymousTypeWrapper))
             {
@@ -90,8 +105,30 @@ public class MyRazorEngine
             }
 
             instance.Model = model;
-            instance.IncludeCallback = (key, includeModel) => Render(compiledIncludes[key], compiledIncludes, includeModel);
+            instance.IncludeCallback = (key, includeModel) => this.Run(compiledIncludes[key], includeModel);
         });
+    }
+
+    public void Save()
+    {
+        /*
+        TODO
+
+        this.compiledTemplate.SaveToFile();
+        this.compiledTemplate.SaveToStream();
+
+        foreach (var compiledInclude in this.compiledIncludes)
+        {
+            compiledInclude.Value.SaveToFile();
+            compiledInclude.Value.SaveToStream();
+        }
+        */
+    }
+
+    public void Load()
+    {
+        // TODO
     }
 }
 ```
+
