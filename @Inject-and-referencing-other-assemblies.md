@@ -18,8 +18,8 @@ string templateText = @"
     <h1>@Localizer[""Header""]</h1>
 
 ";
-RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate = razorEngine.Compile<MyTemplateBase>(templateText);
+IRazorEngine razorEngine = new RazorEngine();
+IRazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate = razorEngine.Compile<MyTemplateBase>(templateText);
 
 string result = compiledTemplate.Run(instance =>
 {
@@ -52,8 +52,8 @@ string templateText = @"
     <h1>@Localize(""Header"")</h1>
 
 ";
-RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate = razorEngine.Compile<MyTemplateBase>(templateText);
+IRazorEngine razorEngine = new RazorEngine();
+IRazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate = razorEngine.Compile<MyTemplateBase>(templateText);
 
 string result = compiledTemplate.Run(instance =>
 {
@@ -64,8 +64,8 @@ string result = compiledTemplate.Run(instance =>
 ## Linking assemblies
 In the unlikely event of ~~water landing~~ trying to reference external assembly, you need to explicitly link it on Compilation 
 ```cs
-RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate compiledTemplate = razorEngine.Compile(templateText, builder =>
+IRazorEngine razorEngine = new RazorEngine();
+IRazorEngineCompiledTemplate compiledTemplate = razorEngine.Compile(templateText, builder =>
 {
     builder.AddAssemblyReferenceByName("System.Security"); // by name
     builder.AddAssemblyReference(typeof(System.IO.File)); // by type
