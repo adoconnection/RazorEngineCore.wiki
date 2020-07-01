@@ -1,8 +1,8 @@
 By default, RazorEngine will not encode values to be HTML safe, you need to escape values by yourself
 
 ```cs
-RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate template = razorEngine.Compile("Hello @Model.Name");
+IRazorEngine razorEngine = new RazorEngine();
+IRazorEngineCompiledTemplate template = razorEngine.Compile("Hello @Model.Name");
 
 string result = template.Run(new
 {
@@ -21,8 +21,8 @@ Hello <b>Test</b>
 # Extension
 
 ```cs
-RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate template = razorEngine.Compile("Hello @Model.Name");
+IRazorEngine razorEngine = new RazorEngine();
+IRazorEngineCompiledTemplate template = razorEngine.Compile("Hello @Model.Name");
 
 string result = template.RunHtmlSafe(new
 {
