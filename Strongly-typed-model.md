@@ -3,10 +3,11 @@ RazorEngineCode uses slighly different approach on strongly typed model, instead
 
 # RazorEngineTemplateBase<T>
 ```cs
+IRazorEngine razorEngine = new RazorEngine();
 string content = "Hello @Model.Name";
 
 // yeah, heavy definition
-RazorEngineCompiledTemplate<RazorEngineTemplateBase<TestModel>> template = razorEngine.Compile<RazorEngineTemplateBase<TestModel>>(content);
+IRazorEngineCompiledTemplate<RazorEngineTemplateBase<TestModel>> template = razorEngine.Compile<RazorEngineTemplateBase<TestModel>>(content);
 
 string result = template.Run(instance =>
 {
@@ -39,8 +40,8 @@ public class CustomTemplateBase : RazorEngineTemplateBase
 ```cs
 string content = @"Hello @A, @B, @Decorator(123) @Model.Membership.Level";
 
-RazorEngine razorEngine = new RazorEngine();
-RazorEngineCompiledTemplate<CustomTemplateBase> template = razorEngine.Compile<CustomTemplateBase>(content);
+IRazorEngine razorEngine = new RazorEngine();
+IRazorEngineCompiledTemplate<CustomTemplateBase> template = razorEngine.Compile<CustomTemplateBase>(content);
 
 string result = template.Run(instance =>
 {
