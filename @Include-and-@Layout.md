@@ -37,7 +37,7 @@ namespace ConsoleApp11
                     {"inner", "This is Inner include"}
             };
 
-            RazorEngine razorEngine = new RazorEngine();
+            IRazorEngine razorEngine = new RazorEngine();
 
             MyCompiledTemplate compiledTemplate = razorEngine.Compile(template, parts);
 
@@ -100,10 +100,10 @@ public static class RazorEngineCoreExtensions
 ```cs
 public class MyCompiledTemplate
 {
-    private readonly RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate;
-    private readonly Dictionary<string, RazorEngineCompiledTemplate<MyTemplateBase>> compiledParts;
+    private readonly IRazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate;
+    private readonly Dictionary<string, IRazorEngineCompiledTemplate<MyTemplateBase>> compiledParts;
 
-    public MyCompiledTemplate(RazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate, Dictionary<string, RazorEngineCompiledTemplate<MyTemplateBase>> compiledParts)
+    public MyCompiledTemplate(IRazorEngineCompiledTemplate<MyTemplateBase> compiledTemplate, Dictionary<string, IRazorEngineCompiledTemplate<MyTemplateBase>> compiledParts)
     {
         this.compiledTemplate = compiledTemplate;
         this.compiledParts = compiledParts;
@@ -114,7 +114,7 @@ public class MyCompiledTemplate
         return this.Run(this.compiledTemplate, model);
     }
 
-    public string Run(RazorEngineCompiledTemplate<MyTemplateBase> template, object model)
+    public string Run(IRazorEngineCompiledTemplate<MyTemplateBase> template, object model)
     {
         MyTemplateBase templateReference = null;
 
