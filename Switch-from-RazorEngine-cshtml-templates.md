@@ -15,13 +15,13 @@ else
 
 ## RazorEngineCore code
 ```cs
-private static ConcurrentDictionary<int, RazorEngineCompiledTemplate> TemplateCache = new ConcurrentDictionary<int, RazorEngineCompiledTemplate>();
+private static ConcurrentDictionary<int, IRazorEngineCompiledTemplate> TemplateCache = new ConcurrentDictionary<int, IRazorEngineCompiledTemplate>();
 ```
 
 ```cs
 int hashCode = TemplateName.GetHashCode();
 
-RazorEngineCompiledTemplate compiledTemplate = TemplateCache.GetOrAdd(hashCode, i =>
+IRazorEngineCompiledTemplate compiledTemplate = TemplateCache.GetOrAdd(hashCode, i =>
 {
    RazorEngine razorEngine = new RazorEngine();
    string viewPath = Path.Combine(Statics.EmailTemplatesPath, TemplateName + ".cshtml");
