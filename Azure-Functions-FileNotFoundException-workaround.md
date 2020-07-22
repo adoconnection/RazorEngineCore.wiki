@@ -8,7 +8,7 @@ StackTrace:
 at RazorEngineCore.RazorEngineCompilationOptions..ctor()
 at RazorEngineCore.RazorEngineCompilationOptionsBuilder..ctor(RazorEngineCompilationOptions options)
 ```
-It is due to known build bug in Azure Functions https://github.com/Azure/azure-functions-host/issues/5894
+It is due to known  Azure Functions build bug: https://github.com/Azure/azure-functions-host/issues/5894
 
 To work around the issue, add the following to your csproj file to prevent the cleanup:
 ```
