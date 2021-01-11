@@ -1,3 +1,7 @@
+```@Html``` is a part of Mvc therefore it is absent in RazorEngine. ```@Html``` does a lot of things internally like accessing ViewState, Routes etc so you cant use it simply referencing AspNet.Mvc namespace.  
+
+In order to use ```@Html``` in template it must contain initialized ```public HtmlHelper<T> Html { get; set; }``` property
+
 ```cs
 public class TestModel
 {
