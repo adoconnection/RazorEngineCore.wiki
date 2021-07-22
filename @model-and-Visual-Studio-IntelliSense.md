@@ -14,3 +14,12 @@ write this:
 @inherits RazorEngineCore.RazorEngineTemplateBase<MyModel>
 ```
 
+### Error message with @model
+Warning, if you use `@model` in your template, you will get a funky error like this:
+
+```
+RazorEngineCore.RazorEngineCompilationException
+Unable to compile template: j2rpxc2v.45u(7,7): error CS0103: The name 'model' does not exist in the current context
+   at RazorEngineCore.RazorEngine.CreateAndCompileToStream(String templateSource, RazorEngineCompilationOptions options)
+   at RazorEngineCore.RazorEngine.Compile[T](String content, Action`1 builderAction)
+```
