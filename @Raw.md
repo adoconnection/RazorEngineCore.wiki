@@ -52,7 +52,7 @@ public class HtmlSafeAnonymousTypeWrapper : DynamicObject
 {
     private readonly object model;
 
-    public SafeAnonymousTypeWrapper(object model)
+    public HtmlSafeAnonymousTypeWrapper(object model)
     {
         this.model = model;
     }
