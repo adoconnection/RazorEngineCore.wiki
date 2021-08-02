@@ -1,5 +1,6 @@
-RazorEngineCode uses slightly different approach on strongly typed model, instead of allowing to specify model type it forces you to use different templete base: either existing `RazorEngineTemplateBase<T>` or your own that inherits `RazorEngineTemplateBase`
+RazorEngineCode uses slightly different approach on strongly typed model, instead model it forces you to use template base: either existing `RazorEngineTemplateBase<T>` or your own that inherits `RazorEngineTemplateBase`.
 
+With this approach you are not bounded by typical MVC keywords and can easily introduce your own.
 
 # RazorEngineTemplateBase<T>
 ```cs
