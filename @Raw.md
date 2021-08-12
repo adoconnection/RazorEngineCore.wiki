@@ -29,12 +29,16 @@ Hello <b>Test</b>
 RazorEngine razorEngine = new RazorEngine();
 
 var razorEngineCompiledTemplate = razorEngine.Compile<HtmlSafeTemplate>(
-    "<div title=\"@Model\">This is now safe: @Model</div>\n" + 
-    "<div>but not this: @Raw(Model)</div>");
+    "<div title=\"@Model.FirstName\">This is now safe: @Model.FirstName</div>\n" +
+    "<div>but not this: @Raw(Model.FirstName)</div>");
 
 string result = razorEngineCompiledTemplate.Run(instance =>
 {
-    instance.Model = "<script>alert(\"1\");</script>";
+    instance.Model = new AnonymousTypeWrapper(new
+    {
+        FirstName = "<script>alert(\"1\");</script>",
+        LastName = "123"
+    });
 });
 
 Console.WriteLine(result);
