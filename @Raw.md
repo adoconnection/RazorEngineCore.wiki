@@ -48,38 +48,38 @@ Output:
 ### Code
 ```cs
 public class RawContent
-    {
-        public object Value { get;set;}
+{
+    public object Value { get;set;}
 
-        public RawContent(object value)
-        {
-            Value = value;
-        }
+    public RawContent(object value)
+    {
+        Value = value;
+    }
+}
+
+public class HtmlSafeTemplate : RazorEngineTemplateBase
+{
+    public object Raw(object value)
+    {
+        return new RawContent(value);
     }
 
-    public class HtmlSafeTemplate : RazorEngineTemplateBase
+    public override Task WriteAsync(object obj = null)
     {
-        public object Raw(object value)
-        {
-            return new RawContent(value);
-        }
+        object value = obj is RawContent rawContent 
+            ? rawContent.Value 
+            : System.Web.HttpUtility.HtmlEncode(obj);
 
-        public override Task WriteAsync(object obj = null)
-        {
-            object value = obj is RawContent rawContent 
-                ? rawContent.Value 
-                : System.Web.HttpUtility.HtmlEncode(obj);
-
-            return base.WriteAsync(value);
-        }
-
-        public override Task WriteAttributeValueAsync(string prefix, int prefixOffset, object value, int valueOffset, int valueLength, bool isLiteral)
-        {
-            value = value is RawContent rawContent
-                ? rawContent.Value
-                : System.Web.HttpUtility.HtmlAttributeEncode(value?.ToString());
-
-            return base.WriteAttributeValueAsync(prefix, prefixOffset, value, valueOffset, valueLength, isLiteral);
-        }
+        return base.WriteAsync(value);
     }
+
+    public override Task WriteAttributeValueAsync(string prefix, int prefixOffset, object value, int valueOffset, int valueLength, bool isLiteral)
+    {
+        value = value is RawContent rawContent
+            ? rawContent.Value
+            : System.Web.HttpUtility.HtmlAttributeEncode(value?.ToString());
+
+        return base.WriteAttributeValueAsync(prefix, prefixOffset, value, valueOffset, valueLength, isLiteral);
+    }
+}
 ```
