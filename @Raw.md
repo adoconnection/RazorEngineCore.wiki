@@ -1,5 +1,10 @@
-By default, RazorEngine will not encode values to be HTML safe, you need to escape values by yourself
+By default, RazorEngine will not encode values to be HTML safe, there are reasons for that. 
+* you need to escape values by yourself
+* you need to implement @Raw helper by yourself
 
+But dont worry, this page is here to help.
+
+# Default behavior
 ```cs
 IRazorEngine razorEngine = new RazorEngine();
 IRazorEngineCompiledTemplate template = razorEngine.Compile("Hello @Model.Name");
@@ -18,80 +23,63 @@ will output
 Hello <b>Test</b>
 ```
 
-# Extension
+# HtmlSafeTemplate
 
 ```cs
-IRazorEngine razorEngine = new RazorEngine();
-IRazorEngineCompiledTemplate template = razorEngine.Compile("Hello @Model.Name");
+RazorEngine razorEngine = new RazorEngine();
 
-string result = template.RunHtmlSafe(new
+var razorEngineCompiledTemplate = razorEngine.Compile<HtmlSafeTemplate>(
+    "<div title=\"@Model\">This is now safe: @Model</div>\n" + 
+    "<div>but not this: @Raw(Model)</div>");
+
+string result = razorEngineCompiledTemplate.Run(instance =>
 {
-    Name = "<script>Hello</script>"
+    instance.Model = "<script>alert(\"1\");</script>";
 });
 
 Console.WriteLine(result);
 ```
 Output:
 ```
-<h1>&lt;script&gt;Hello&lt;/script&gt;</h1>
+<div title="&lt;script>alert(&quot;1&quot;);&lt;/script>">This is now safe: &lt;script&gt;alert(&quot;1&quot;);&lt;/script&gt;</div>
+<div>but not this: <script>alert("1");</script></div>
 ```
 
 ### Code
 ```cs
-public static class RazorEngineExtensions
-{
-    public static string RunHtmlSafe(this RazorEngineCompiledTemplate template, object model = null)
+public class RawContent
     {
-        return template.Run(new HtmlSafeAnonymousTypeWrapper (model));
-    }
-}
-```
+        public object Value { get;set;}
 
-```cs
-public class HtmlSafeAnonymousTypeWrapper : DynamicObject
-{
-    private readonly object model;
-
-    public HtmlSafeAnonymousTypeWrapper(object model)
-    {
-        this.model = model;
+        public RawContent(object value)
+        {
+            Value = value;
+        }
     }
 
-    public override bool TryGetMember(GetMemberBinder binder, out object result)
+    public class HtmlSafeTemplate : RazorEngineTemplateBase
     {
-        PropertyInfo propertyInfo = this.model.GetType().GetProperty(binder.Name);
-
-        if (propertyInfo == null)
+        public object Raw(object value)
         {
-            result = null;
-            return false;
+            return new RawContent(value);
         }
 
-        result = propertyInfo.GetValue(this.model, null);
-
-        if (result == null)
+        public override Task WriteAsync(object obj = null)
         {
-            return true;
+            object value = obj is RawContent rawContent 
+                ? rawContent.Value 
+                : System.Web.HttpUtility.HtmlEncode(obj);
+
+            return base.WriteAsync(value);
         }
 
-        var type = result.GetType();
-
-        if (result.IsAnonymous())
+        public override Task WriteAttributeValueAsync(string prefix, int prefixOffset, object value, int valueOffset, int valueLength, bool isLiteral)
         {
-            result = new HtmlSafeAnonymousTypeWrapper(result);
-        }
+            value = value is RawContent rawContent
+                ? rawContent.Value
+                : System.Web.HttpUtility.HtmlAttributeEncode(value?.ToString());
 
-        if (type.IsArray)
-        {
-            result = ((IEnumerable<object>)result).Select(e => new HtmlSafeAnonymousTypeWrapper(e)).ToList();
+            return base.WriteAttributeValueAsync(prefix, prefixOffset, value, valueOffset, valueLength, isLiteral);
         }
-
-        if (result is string)
-        {
-            result = WebUtility.HtmlEncode(result.ToString());
-        }
-
-        return true;
     }
-}
 ```
