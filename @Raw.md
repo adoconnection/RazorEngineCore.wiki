@@ -47,18 +47,19 @@ Output:
 
 ### Code
 ```cs
-public class RawContent
-{
-    public object Value { get;set;}
-
-    public RawContent(object value)
-    {
-        Value = value;
-    }
-}
-
 public class HtmlSafeTemplate : RazorEngineTemplateBase
 {
+    class RawContent
+    {
+        public object Value { get; set; }
+
+        public RawContent(object value)
+        {
+            Value = value;
+        }
+    }
+
+
     public object Raw(object value)
     {
         return new RawContent(value);
@@ -66,8 +67,8 @@ public class HtmlSafeTemplate : RazorEngineTemplateBase
 
     public override Task WriteAsync(object obj = null)
     {
-        object value = obj is RawContent rawContent 
-            ? rawContent.Value 
+        object value = obj is RawContent rawContent
+            ? rawContent.Value
             : System.Web.HttpUtility.HtmlEncode(obj);
 
         return base.WriteAsync(value);
