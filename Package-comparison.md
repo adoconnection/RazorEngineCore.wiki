@@ -6,6 +6,7 @@ all improvements are welcome!
 |             | RazorEngineCore | [RazorLight](https://github.com/toddams/RazorLight) |  [RazorEngine.NetCore](https://github.com/fouadmess/RazorEngine) |
 | ----------- | ----------- |---------|---------|
 | Description     | This repo, fresh code       | Fresh code     | [Antaris RazorEngine](https://github.com/Antaris/RazorEngine) port to NETCORE |
+| Last release   |  July 2021       |  January 2021    |  June 2020  | 
 | Save/Load templates   |   ✅      |      |    | 
 | Caching   |   persist compiled templates in memory, streams and files      | in memory cache only      |  in memory cache only  | 
 | HTML safety   |   [extension required](https://github.com/adoconnection/RazorEngineCore/wiki/@Raw)      |  by default     |  by default   | 
