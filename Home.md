@@ -1,5 +1,7 @@
-Table of contents
+General
+* [Package comparison](https://github.com/adoconnection/RazorEngineCore/wiki/Package-comparison)
 
+Topics
 * [Strongly typed model](https://github.com/adoconnection/RazorEngineCore/wiki/Strongly-typed-model)
 * [@Include and @Layout](https://github.com/adoconnection/RazorEngineCore/wiki/@Include-and-@Layout)
 * [@Raw](https://github.com/adoconnection/RazorEngineCore/wiki/@Raw)
