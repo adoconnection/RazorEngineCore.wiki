@@ -20,3 +20,8 @@ string result = template2.Run(new
 
 
 3. Use ```@{ Breakpoint(); }``` code to stop at particular line
+
+4. when you run the code VS will ask you for cshtml file location
+![image](https://github.com/adoconnection/RazorEngineCore/assets/499855/d93658ba-6918-4cde-9178-2d26c47ab85b)
+
+this will be either your ```bin``` folder or specific path specified in ```EnableDebugging("MyTempPath")```  
