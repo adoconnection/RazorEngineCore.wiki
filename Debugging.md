@@ -19,4 +19,4 @@ string result = template2.Run(new
 ```
 
 
-3. Use ```   @{ Breakpoint(); } ``` code to stop at particular line
+3. Use ```@{ Breakpoint(); }``` code to stop at particular line
