@@ -69,22 +69,22 @@ public class HtmlSafeTemplate : RazorEngineTemplateBase
         return new RawContent(value);
     }
 
-    public override Task WriteAsync(object obj = null)
+    public override void Write(object obj = null)
     {
         object value = obj is RawContent rawContent
             ? rawContent.Value
             : System.Web.HttpUtility.HtmlEncode(obj);
 
-        return base.WriteAsync(value);
+        ase.Write(value);
     }
 
-    public override Task WriteAttributeValueAsync(string prefix, int prefixOffset, object value, int valueOffset, int valueLength, bool isLiteral)
+    public override void WriteAttributeValue(string prefix, int prefixOffset, object value, int valueOffset, int valueLength, bool isLiteral)
     {
         value = value is RawContent rawContent
             ? rawContent.Value
             : System.Web.HttpUtility.HtmlAttributeEncode(value?.ToString());
 
-        return base.WriteAttributeValueAsync(prefix, prefixOffset, value, valueOffset, valueLength, isLiteral);
+        base.WriteAttributeValue(prefix, prefixOffset, value, valueOffset, valueLength, isLiteral);
     }
 }
 ```
