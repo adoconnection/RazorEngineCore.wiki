@@ -75,7 +75,7 @@ public class HtmlSafeTemplate : RazorEngineTemplateBase
             ? rawContent.Value
             : System.Web.HttpUtility.HtmlEncode(obj);
 
-        ase.Write(value);
+        base.Write(value);
     }
 
     public override void WriteAttributeValue(string prefix, int prefixOffset, object value, int valueOffset, int valueLength, bool isLiteral)
