@@ -73,4 +73,4 @@ IRazorEngineCompiledTemplate compiledTemplate = razorEngine.Compile(templateText
 });
 
 string result = compiledTemplate.Run(new { name = "Hello" });
-```cs
+```
