@@ -1,13 +1,13 @@
-Maintainer strongly believes implementing `@include` and `@Layout` is unnecessary complexity for standalone RazorEngine.
-1. Since RazorEngine.Compile accept template as a string, one will need also to accept a `Dictionary (key, template)` to be able to resolve `@Include` and `@Layout`
+The maintainer strongly believes that implementing `@Include` and `@Layout` is unnecessary complexity for a standalone RazorEngine:
+1. Since `RazorEngine.Compile` accepts a template as a string, it would also need to accept a `Dictionary (key, template)` to be able to resolve `@Include` and `@Layout`
 
-2. It is easily implementable outside of RazorEngine
+2. It is easy to implement outside of RazorEngine
 
 # Extension
 
 ## Usage
 We would like to have code like this:
-Supply `primary template`, `parts`, and `model` and see the result as a string
+supply the `primary template`, `parts` and `model` and get the result as a string
 
 ```cs
 namespace ConsoleApp11
@@ -61,7 +61,7 @@ LAYOUT FOOTER
 ```
 
 ## Custom template base
-Lets make custom template base with `Include` function. It will be available as `@Include("footer")` in template.  We will inialize `IncludeCallback` just before running template
+Let's make a custom template base with an `Include` function. It will be available as `@Include("footer")` in the template. We will initialize `IncludeCallback` just before running the template
 ```cs
 public class MyTemplateBase : RazorEngineTemplateBase
 {
@@ -86,7 +86,7 @@ public class MyTemplateBase : RazorEngineTemplateBase
 ```cs
 public static class RazorEngineCoreExtensions
 {
-    public static MyCompiledTemplate Compile(this RazorEngine razorEngine, string template, IDictionary<string, string> parts)
+    public static MyCompiledTemplate Compile(this IRazorEngine razorEngine, string template, IDictionary<string, string> parts)
     {
         return new MyCompiledTemplate(
                 razorEngine.Compile<MyTemplateBase>(template),

@@ -1,6 +1,6 @@
-The @model syntax is not supported. See [issue 14](https://github.com/adoconnection/RazorEngineCore/issues/14)
+The `@model` syntax is not supported. See [issue 14](https://github.com/adoconnection/RazorEngineCore/issues/14)
 
-If you like to have IntelliSense in Visual Studio, you could use `@inherits` and `RazorEngineTemplateBase<T>`
+If you'd like to have IntelliSense in Visual Studio, you can use `@inherits` and `RazorEngineTemplateBase<T>`.
 
 For example, instead of writing:
 
@@ -15,7 +15,7 @@ write this:
 ```
 
 ### Error message with @model
-Warning, if you use `@model` in your template, you will get a funky error like this:
+Warning: if you use `@model` in your template, you will get a funky error like this:
 
 ```
 RazorEngineCore.RazorEngineCompilationException

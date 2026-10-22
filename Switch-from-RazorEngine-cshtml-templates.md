@@ -15,16 +15,14 @@ else
 
 ## RazorEngineCore code
 ```cs
-private static ConcurrentDictionary<int, IRazorEngineCompiledTemplate> TemplateCache = new ConcurrentDictionary<int, IRazorEngineCompiledTemplate>();
+private static ConcurrentDictionary<string, IRazorEngineCompiledTemplate> TemplateCache = new ConcurrentDictionary<string, IRazorEngineCompiledTemplate>();
 ```
 
 ```cs
-int hashCode = TemplateName.GetHashCode();
-
-IRazorEngineCompiledTemplate compiledTemplate = TemplateCache.GetOrAdd(hashCode, i =>
+IRazorEngineCompiledTemplate compiledTemplate = TemplateCache.GetOrAdd(TemplateName, name =>
 {
    RazorEngine razorEngine = new RazorEngine();
-   string viewPath = Path.Combine(Statics.EmailTemplatesPath, TemplateName + ".cshtml");
+   string viewPath = Path.Combine(Statics.EmailTemplatesPath, name + ".cshtml");
    return razorEngine.Compile(File.ReadAllText(viewPath));
 });
 
@@ -32,8 +30,8 @@ return compiledTemplate.Run(model);
 ```
 
 ## Template
-You need to remove `@model` directive from template as the RazorEngineCore controls it.
-If you use strongly typed model and would like to keep IntelliSense suggestions, put `@inherits` directive ontop of template
+You need to remove the `@model` directive from the template, as RazorEngineCore controls the model.
+If you use a strongly typed model and would like to keep IntelliSense suggestions, put the `@inherits` directive on top of the template:
 ```cs
 @inherits RazorEngineCore.RazorEngineTemplateBase<MyModel>
 ...

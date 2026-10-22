@@ -1,6 +1,6 @@
-```@Html``` is a part of Mvc therefore it is absent in RazorEngine. ```@Html``` does a lot of things internally like accessing ViewState, Routes etc so you cant use it simply referencing AspNet.Mvc namespace.  
+```@Html``` is a part of MVC, therefore it is absent in RazorEngine. ```@Html``` does a lot of things internally, like accessing ViewData, routes etc., so you can't use it by simply referencing the AspNetCore.Mvc namespace.
 
-In order to use ```@Html``` in template it must contain initialized ```public HtmlHelper<T> Html { get; set; }``` property
+In order to use ```@Html``` in a template, the template base must contain an initialized ```Html``` property with your own helper, like ```public MyHtmlHelper<T> Html { get; set; }``` below.
 
 ```cs
 public class TestModel
@@ -31,7 +31,7 @@ public class MyHtmlHelper<T>
         string name = HttpUtility.HtmlAttributeEncode(body.Member.Name);
         string value = HttpUtility.HtmlAttributeEncode(propertyValue?.ToString() ?? "");
 
-        return $"<input type=\"hidden\" name=\"{name}\" value=\"{value}\" \\>";
+        return $"<input type=\"hidden\" name=\"{name}\" value=\"{value}\" />";
     }
 }
 
@@ -61,4 +61,9 @@ class Program
         Console.ReadKey();
     }
 }
+```
+
+Output:
+```html
+<p>hidden: <input type="hidden" name="StudentId" value="&lt;script>alert(&quot;1&quot;);&lt;/script>" /></p>
 ```

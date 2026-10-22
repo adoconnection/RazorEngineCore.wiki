@@ -1,7 +1,7 @@
-If you need to inject assemblies in your template most likely you are overengineering or doing it wrong
+If you need to inject assemblies into your template, most likely you are overengineering or doing it wrong.
 
 # Intended use of external code
-Maintainer believes templates should stay nice and clean without dependencies, all extras should be provided and handled by TemplateBase
+The maintainer believes templates should stay nice and clean, without dependencies. All extras should be provided and handled by the template base class.
 
 
 ## Localizer as public property
@@ -62,7 +62,7 @@ string result = compiledTemplate.Run(instance =>
 ```
 
 ## Linking assemblies
-In the unlikely event of ~~water landing~~ trying to reference external assembly, you need to explicitly link it on Compilation 
+In the unlikely event of a ~~water landing~~ need to reference an external assembly, you have to explicitly link it at compilation:
 ```cs
 IRazorEngine razorEngine = new RazorEngine();
 IRazorEngineCompiledTemplate compiledTemplate = razorEngine.Compile(templateText, builder =>
