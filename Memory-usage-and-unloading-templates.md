@@ -68,6 +68,8 @@ Runs already in progress complete normally when template is disposed, but a temp
 | default | 37 | 45 | 51 | 53 |
 | ```EnableUnloading()``` | 51 | 48 | 53 | 50 |
 
+Slow first ```Run()``` comes from loading a private copy of ```Microsoft.CSharp``` for ```dynamic``` model (see below). Strongly typed templates that do not use ```dynamic``` should not pay this cost (not measured).
+
 Without unloading every unique template leaves ~20 KB in memory forever: 1000 templates ≈ 20 MB, 100 000 templates ≈ 2 GB. With unloading memory stays flat, but every new template costs ~0.4 s instead of ~0.07 s.
 
 **Rule of thumb:** a few hundreds of unique templates per process lifetime — just cache them. Tens of thousands and more (templates from database, user input etc.) — use ```EnableUnloading()``` together with cache.
