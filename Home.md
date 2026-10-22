@@ -10,4 +10,4 @@ Topics
 * [Switch from RazorEngine cshtml templates](https://github.com/adoconnection/RazorEngineCore/wiki/Switch-from-RazorEngine-cshtml-templates)
 * [Azure Functions FileNotFoundException workaround](https://github.com/adoconnection/RazorEngineCore/wiki/Azure-Functions-FileNotFoundException-workaround)
 * [Debugging](https://github.com/adoconnection/RazorEngineCore/wiki/Debugging)
-* [Unloading](https://github.com/adoconnection/RazorEngineCore/wiki/Unloading)
+* [Memory usage and unloading templates](https://github.com/adoconnection/RazorEngineCore/wiki/Memory-usage-and-unloading-templates)
